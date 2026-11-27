@@ -1,87 +1,113 @@
-import { useState, useEffect } from 'react';
+import React, { useState, useEffect } from "react";
+import { Terminal, Menu, X } from "lucide-react";
 
-const Navbar = () => {
-  const [isOpen, setIsOpen] = useState(false);
+const NAV_LINKS = [
+  { label: "Home", href: "#home" },
+  { label: "About", href: "#about" },
+  { label: "Projects", href: "#projects" },
+  { label: "Contact", href: "#contact" },
+];
+
+export default function Navbar() {
   const [scrolled, setScrolled] = useState(false);
+  const [mobileOpen, setMobileOpen] = useState(false);
 
   useEffect(() => {
-    const handleScrollEvent = () => setScrolled(window.scrollY > 50);
-    window.addEventListener('scroll', handleScrollEvent);
-    return () => window.removeEventListener('scroll', handleScrollEvent);
+    const onScroll = () => setScrolled(window.scrollY > 20);
+    window.addEventListener("scroll", onScroll);
+    return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
-  // Fungsi untuk memaksa smooth scroll lewat JavaScript
-  const handleScroll = (e, targetId) => {
-    e.preventDefault();
-    const target = document.querySelector(targetId);
-    if (target) {
-      window.scrollTo({
-        top: target.offsetTop - 80, // Angka 80 adalah jarak agar judul tidak tertutup navbar
-        behavior: 'smooth'
-      });
-    }
-    setIsOpen(false); // Tutup menu mobile setelah diklik
-  };
-
-  const navLinks = [
-    { name: 'Home', href: '#home' },
-    { name: 'About', href: '#about' },
-    { name: 'Projects', href: '#projects' },
-    { name: 'Contact', href: '#contact' },
-  ];
-
   return (
-    <nav className={`fixed top-0 w-full z-50 transition-all duration-500 border-b ${
-      scrolled ? 'bg-slate-950/80 backdrop-blur-xl border-slate-800/80 shadow-[0_4px_30px_rgba(0,0,0,0.5)]' : 'bg-transparent border-transparent'
-    }`}>
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex justify-between items-center h-20">
-          
-          <div className="flex-shrink-0 group cursor-pointer">
-            <a href="#home" onClick={(e) => handleScroll(e, '#home')} className="text-2xl font-bold font-mono tracking-tighter flex items-center gap-1">
-              <span className="text-slate-100">PORTOFOLIO</span>
-              <span className="w-3 h-6 bg-cyan-500 animate-pulse ml-1"></span>
+    <header
+      className={`fixed top-0 inset-x-0 z-50 transition-all duration-300 ${
+        scrolled
+          ? "bg-[#090d16]/85 backdrop-blur-md border-b border-slate-800/80 py-3"
+          : "bg-transparent py-5"
+      }`}
+    >
+      <div className="max-w-6xl mx-auto px-6 flex items-center justify-between">
+        {/* Brand Logo */}
+        <a
+          href="#home"
+          className="flex items-center gap-2.5 text-white font-bold tracking-tight group"
+        >
+          <div className="w-9 h-9 rounded-lg bg-emerald-500/10 border border-emerald-500/30 flex items-center justify-center text-emerald-400 group-hover:bg-emerald-500 group-hover:text-slate-950 transition">
+            <Terminal className="w-4 h-4" />
+          </div>
+          <span className="font-mono text-sm sm:text-base">
+            ari<span className="text-emerald-400">.dev</span>
+          </span>
+        </a>
+
+        {/* Desktop Menu */}
+        <nav className="hidden md:flex items-center gap-8">
+          {NAV_LINKS.map((item) => (
+            <a
+              key={item.href}
+              href={item.href}
+              className="text-sm font-medium text-slate-400 hover:text-emerald-400 transition"
+            >
+              {item.label}
             </a>
-          </div>
+          ))}
+        </nav>
 
-          <div className="hidden md:flex space-x-8 font-mono text-sm">
-            {navLinks.map((link) => (
-              <a 
-                key={link.name} 
-                href={link.href} 
-                onClick={(e) => handleScroll(e, link.href)}
-                className="text-slate-400 hover:text-cyan-400 transition-colors relative group py-2 cursor-pointer"
-              >
-                {link.name}
-                <span className="absolute bottom-0 left-0 w-0 h-px bg-gradient-to-r from-cyan-500 to-pink-500 transition-all duration-300 group-hover:w-full"></span>
-              </a>
-            ))}
-          </div>
-
-          <div className="md:hidden flex items-center">
-            <button onClick={() => setIsOpen(!isOpen)} className="text-cyan-500 hover:text-cyan-400 focus:outline-none font-mono text-xl">
-              {isOpen ? '✕' : '☰'}
-            </button>
-          </div>
+        {/* Action Buttons */}
+        <div className="hidden md:flex items-center gap-3">
+          <a
+            href="https://github.com"
+            target="_blank"
+            rel="noreferrer"
+            aria-label="GitHub"
+            className="p-2 rounded-lg bg-slate-900 hover:bg-slate-800 border border-slate-800 text-slate-300 hover:text-white transition"
+          >
+            <svg
+              className="w-4 h-4 fill-current"
+              viewBox="0 0 24 24"
+              aria-hidden="true"
+            >
+              <path
+                fillRule="evenodd"
+                clipRule="evenodd"
+                d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"
+              />
+            </svg>
+          </a>
+          <a
+            href="#contact"
+            className="px-4 py-2 rounded-lg bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-semibold text-xs transition"
+          >
+            Hire / Magang
+          </a>
         </div>
+
+        {/* Mobile Toggle */}
+        <button
+          type="button"
+          onClick={() => setMobileOpen(!mobileOpen)}
+          className="md:hidden p-2 rounded-lg bg-slate-900 border border-slate-800 text-slate-300"
+          aria-label="Toggle Menu"
+        >
+          {mobileOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
+        </button>
       </div>
 
-      <div className={`md:hidden overflow-hidden transition-all duration-300 ease-in-out ${isOpen ? 'max-h-64 border-b border-slate-800' : 'max-h-0'}`}>
-        <div className="bg-slate-900/95 backdrop-blur-md px-4 pt-2 pb-4 space-y-1 font-mono">
-          {navLinks.map((link) => (
-            <a 
-              key={link.name} 
-              href={link.href} 
-              onClick={(e) => handleScroll(e, link.href)}
-              className="block px-3 py-3 text-slate-400 hover:bg-slate-800/50 hover:text-cyan-400 rounded-md border-l-2 border-transparent hover:border-cyan-500 transition-all"
+      {/* Mobile Dropdown */}
+      {mobileOpen && (
+        <div className="md:hidden bg-[#0d1320] border-b border-slate-800 px-6 py-4 space-y-3">
+          {NAV_LINKS.map((item) => (
+            <a
+              key={item.href}
+              href={item.href}
+              onClick={() => setMobileOpen(false)}
+              className="block text-sm font-medium text-slate-300 hover:text-emerald-400 py-1.5"
             >
-              {link.name}
+              {item.label}
             </a>
           ))}
         </div>
-      </div>
-    </nav>
+      )}
+    </header>
   );
-};
-
-export default Navbar;
+}
