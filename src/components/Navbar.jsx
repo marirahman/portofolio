@@ -56,7 +56,7 @@ export default function Navbar() {
         {/* Action Buttons */}
         <div className="hidden md:flex items-center gap-3">
           <a
-            href="https://github.com"
+            href="https://github.com/marirahman"
             target="_blank"
             rel="noreferrer"
             aria-label="GitHub"
@@ -78,7 +78,7 @@ export default function Navbar() {
             href="#contact"
             className="px-4 py-2 rounded-lg bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-semibold text-xs transition"
           >
-            Hire / Magang
+            Hire
           </a>
         </div>
 

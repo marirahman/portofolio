@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import {
   Briefcase,
   GraduationCap,
@@ -10,33 +10,65 @@ import {
   MapPin,
   Eye,
   X,
+  FileText,
 } from "lucide-react";
 import profileImg from "../assets/foto_jas-removebg-preview.png";
-
-// CARA MENAMBAH GAMBAR SERTIFIKAT:
-// 1. Simpan file gambar sertifikat di folder src/assets/ (contoh: sertif-cisco.png)
-// 2. Uncomment baris import di bawah ini sesuai nama filemu:
-// import ciscoCertImg from "../assets/sertif-cisco.png";
+import ciscoCertImg from "../assets/Networking_Basics_certificate.jpg";
+import toeflCertImg from "../assets/sertif_toefl.jpg";
+import frontendCertImg from "../assets/Front-end_for_Beginners.jpg";
+import webdeveCertImg from "../assets/Web_Development.jpg";
+import pelatihanCertImg from "../assets/Pelatihan_Dasar_Microsoft_Excel.jpg";
+import pelatihanerCertImg from "../assets/Pelatihan_Excel_Bebas_Error.jpg";
 
 const CERTIFICATES = [
-  {
-    id: "cisco-network-basics",
-    title: "Network Basics",
-    issuer: "Cisco Networking Academy",
-    year: "2026",
-    credentialInfo: "Certificate of Completion · Networking & IP Addressing",
-    // Ganti null menjadi ciscoCertImg setelah file gambar di-import di atas:
-    image: null,
-  },
-  // Tambahkan sertifikat lain di sini jika ada:
-  // {
-  //   id: "sertif-2",
-  //   title: "Nama Sertifikat Berikutnya",
-  //   issuer: "Nama Lembaga / Platform",
-  //   year: "2026",
-  //   credentialInfo: "Keterangan singkat kompetensi",
-  //   image: namaVariabelImportGambar,
-  // },
+    {
+      id: "cisco-network-basics",
+      title: "Network Basics",
+      issuer: "Cisco Networking Academy",
+      year: "2026",
+      credentialInfo: "Certificate of Completion · Networking & IP Addressing",
+      image: ciscoCertImg,
+    },
+    {
+      id: "toefl-unsur",
+      title: "TOEFL Test Score Report (Score: 463)",
+      issuer: "Language Laboratory · Suryakancana University",
+      year: "2026",
+      credentialInfo: "Listening 45 · Structure 37 · Reading 57",
+      image: toeflCertImg,
+    },
+    {
+      id: "sololearn-frontend-beginners",
+      title: "Front-end for Beginners",
+      issuer: "Sololearn · Developed with Angular Team at Google",
+      year: "2025",
+      credentialInfo: "ID: CC-D3JMNOLB · Front-End Web & Angular Basics",
+      image: frontendCertImg,
+    },
+    {
+      id: "sololearn-web-development",
+      title: "Web Development",
+      issuer: "Sololearn",
+      year: "2025",
+      credentialInfo: "ID: CC-NCQOIIWX · Theoretical & Practical Web Development",
+      image: webdeveCertImg,
+    },
+    {
+      id: "zenleap-excel-basic",
+      title: "Pelatihan Dasar Microsoft Excel",
+      issuer: "ZenLEAP · Jobstreet by SEEK",
+      year: "2025",
+      credentialInfo: "Certificate of Completion · Pengolahan Data & Spreadsheet",
+      image: pelatihanCertImg,
+    },
+    {
+      id: "jobstreet-excel-bebas-error",
+      title: "Pelatihan Excel Bebas Error",
+      issuer: "Career Hub · Jobstreet by SEEK",
+      year: "2025",
+      credentialInfo: "Certificate of Completion · Validasi Data & Formula Excel",
+      image: pelatihanerCertImg,
+    },
 ];
 
 const SKILL_GROUPS = [
@@ -106,6 +138,30 @@ const EXPERIENCES = [
 
 export default function About() {
   const [selectedCert, setSelectedCert] = useState(null);
+  const [showAllCerts, setShowAllCerts] = useState(false);
+
+  useEffect(() => {
+    if (selectedCert) {
+      document.body.style.overflow = "hidden";
+    } else {
+      document.body.style.overflow = "";
+    }
+
+    const handleKeyDown = (e) => {
+      if (e.key === "Escape") setSelectedCert(null);
+    };
+
+    window.addEventListener("keydown", handleKeyDown);
+    return () => {
+      document.body.style.overflow = "";
+      window.removeEventListener("keydown", handleKeyDown);
+    };
+  }, [selectedCert]);
+  
+  // Tampilkan 3 sertifikat pertama secara default agar tinggi halaman tetap proporsional
+  const visibleCertificates = showAllCerts
+    ? CERTIFICATES
+    : CERTIFICATES.slice(0, 3);
 
   return (
     <section
@@ -155,17 +211,27 @@ export default function About() {
                 <div className="flex items-center gap-2">
                   <span className="w-2 h-2 rounded-full bg-emerald-400 shrink-0 ml-0.5" />
                   <span className="text-slate-300">
-                    Tersedia untuk MagangHub & Full-time
+                    Terbuka untuk berbagai peluang kerja
                   </span>
                 </div>
               </div>
+              <div className="space-y-2.5 pt-1">
+                <a
+                  href="#contact"
+                  className="block w-full text-center py-2.5 px-4 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-semibold text-xs transition"
+                >
+                  Hubungi Saya
+                </a>
 
-              <a
-                href="#contact"
-                className="block w-full text-center py-2.5 px-4 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-semibold text-xs transition"
-              >
-                Hubungi Saya
-              </a>
+                <a
+                  href="/CV_M_Ari_Rahman.pdf"
+                  download="CV_M_Ari_Rahman.pdf"
+                  className="flex items-center justify-center gap-2 w-full py-2.5 px-4 rounded-xl bg-slate-900 hover:bg-slate-800 text-emerald-400 border border-emerald-500/40 font-semibold text-xs transition"
+                >
+                  <FileText className="w-3.5 h-3.5" />
+                  Unduh CV (PDF)
+                </a>
+              </div>
             </div>
           </div>
 
@@ -177,7 +243,7 @@ export default function About() {
                 Saya adalah lulusan <strong className="text-white">S1 Teknik Informatika</strong> dari Universitas Suryakancana (IPK 3.37) dengan pondasi kejuruan di bidang <strong className="text-white">Teknik Komputer dan Jaringan (TKJ)</strong>.
               </p>
               <p className="text-slate-400">
-                Terbiasa bekerja secara sistematis dalam menangani kendala perangkat keras/lunak, konfigurasi jaringan lokal & cloud server, hingga membangun otomasi layanan dan aplikasi web berbasis JavaScript/Node.js.
+                Portofolio ini merangkum rekam jejak teknis saya di bidang IT, jaringan, dan pengembangan sistem. Dengan bekal kemampuan analisis, ketelitian administrasi data, dan adaptasi teknologi yang cepat, saya terbuka untuk berkontribusi di berbagai posisi kerja baik di bidang IT maupun operasional, administrasi, dan peran profesional lainnya.
               </p>
             </div>
 
@@ -226,103 +292,119 @@ export default function About() {
           </div>
         </div>
 
-        {/* BARIS 2: Pendidikan & Sertifikasi dengan Preview Gambar */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
-          {/* Pendidikan (5 Kolom) */}
-          <div className="lg:col-span-5 rounded-2xl bg-[#0f1624] border border-slate-800 p-6 space-y-4">
-            <div className="flex items-center gap-2.5 text-white font-semibold text-lg">
-              <GraduationCap className="w-5 h-5 text-cyan-400" />
-              <h3>Pendidikan</h3>
-            </div>
-
-            <div className="space-y-4">
-              <div className="p-4 rounded-xl bg-slate-900/70 border border-slate-800/80 space-y-1">
-                <div className="flex items-center justify-between text-xs font-mono text-emerald-400">
-                  <span>2022 – 2026</span>
-                  <span>IPK 3.37</span>
-                </div>
-                <h4 className="font-bold text-white text-sm">
-                  S1 Teknik Informatika
-                </h4>
-                <p className="text-xs text-slate-400">
-                  Universitas Suryakancana, Cianjur
-                </p>
-              </div>
-
-              <div className="p-4 rounded-xl bg-slate-900/70 border border-slate-800/80 space-y-1">
-                <div className="text-xs font-mono text-cyan-400">
-                  2019 – 2022
-                </div>
-                <h4 className="font-bold text-white text-sm">
-                  Teknik Komputer dan Jaringan (TKJ)
-                </h4>
-                <p className="text-xs text-slate-400">
-                  SMKS Bunga Persada Cianjur
-                </p>
-              </div>
-            </div>
+        {/* BARIS 2A: Pendidikan (Full Width - 2 Kolom Sejajar) */}
+        <div
+          data-aos="fade-up"
+          className="rounded-2xl bg-[#0f1624] border border-slate-800 p-6 sm:p-8 space-y-4"
+        >
+          <div className="flex items-center gap-2.5 text-white font-semibold text-lg">
+            <GraduationCap className="w-5 h-5 text-cyan-400" />
+            <h3>Riwayat Pendidikan</h3>
           </div>
 
-          {/* Sertifikasi & Galeri Sertifikat (7 Kolom) */}
-          <div className="lg:col-span-7 rounded-2xl bg-[#0f1624] border border-slate-800 p-6 space-y-4">
-            <div className="flex items-center justify-between">
-              <div className="flex items-center gap-2.5 text-white font-semibold text-lg">
-                <Award className="w-5 h-5 text-emerald-400" />
-                <h3>Sertifikasi & Lisensi</h3>
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div className="p-4 sm:p-5 rounded-xl bg-slate-900/70 border border-slate-800/80 space-y-1">
+              <div className="flex items-center justify-between text-xs font-mono text-emerald-400">
+                <span>2022 – 2026</span>
+                <span className="px-2 py-0.5 rounded bg-emerald-500/10 border border-emerald-500/20">
+                  IPK 3.37
+                </span>
               </div>
-              <span className="text-xs font-mono text-slate-500">
-                Klik untuk pratinjau
+              <h4 className="font-bold text-white text-base pt-1">
+                S1 Teknik Informatika
+              </h4>
+              <p className="text-xs text-slate-400">
+                Universitas Suryakancana, Cianjur
+              </p>
+            </div>
+
+            <div className="p-4 sm:p-5 rounded-xl bg-slate-900/70 border border-slate-800/80 space-y-1">
+              <div className="text-xs font-mono text-cyan-400">2019 – 2022</div>
+              <h4 className="font-bold text-white text-base pt-1">
+                Teknik Komputer dan Jaringan (TKJ)
+              </h4>
+              <p className="text-xs text-slate-400">SMKS Bunga Persada Cianjur</p>
+            </div>
+          </div>
+        </div>
+
+        {/* BARIS 2B: Sertifikasi & Lisensi (Full Width - Grid 3 Kolom + Expandable) */}
+        <div
+          data-aos="fade-up"
+          className="rounded-2xl bg-[#0f1624] border border-slate-800 p-6 sm:p-8 space-y-5"
+        >
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <div className="flex items-center gap-2.5 text-white font-semibold text-lg">
+              <Award className="w-5 h-5 text-emerald-400" />
+              <h3>Sertifikasi & Lisensi</h3>
+              <span className="text-xs font-mono px-2 py-0.5 rounded-full bg-slate-800 text-slate-300 border border-slate-700">
+                {CERTIFICATES.length}
               </span>
             </div>
+          </div>
 
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-              {CERTIFICATES.map((cert) => (
-                <div
-                  key={cert.id}
-                  onClick={() => setSelectedCert(cert)}
-                  className="group cursor-pointer rounded-xl bg-slate-900/80 border border-slate-800 hover:border-emerald-500/50 overflow-hidden transition flex flex-col justify-between"
-                >
-                  {/* Thumbnail Gambar Sertifikat */}
-                  <div className="relative h-36 bg-slate-950 border-b border-slate-800 overflow-hidden flex items-center justify-center">
-                    {cert.image ? (
-                      <img
-                        src={cert.image}
-                        alt={cert.title}
-                        className="w-full h-full object-cover group-hover:scale-105 transition duration-300"
-                      />
-                    ) : (
-                      <div className="text-center p-4 space-y-1.5">
-                        <Award className="w-8 h-8 text-emerald-400/70 mx-auto" />
-                        <p className="text-[11px] font-mono text-slate-400">
-                          {cert.issuer}
-                        </p>
-                      </div>
-                    )}
-                    <div className="absolute inset-0 bg-slate-950/60 opacity-0 group-hover:opacity-100 transition flex items-center justify-center">
-                      <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-emerald-500 text-slate-950 font-semibold text-xs">
-                        <Eye className="w-3.5 h-3.5" />
-                        Lihat Sertifikat
-                      </span>
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+            {visibleCertificates.map((cert) => (
+              <div
+                key={cert.id}
+                onClick={() => setSelectedCert(cert)}
+                className="group cursor-pointer rounded-xl bg-slate-900/80 border border-slate-800 hover:border-emerald-500/50 overflow-hidden transition-all duration-300 hover:-translate-y-1 flex flex-col justify-between shadow-md"
+              >
+                {/* Thumbnail Gambar Sertifikat */}
+                <div className="relative h-40 bg-slate-950 border-b border-slate-800 overflow-hidden flex items-center justify-center">
+                  {cert.image ? (
+                    <img
+                      src={cert.image}
+                      alt={cert.title}
+                      className="w-full h-full object-cover object-top group-hover:scale-105 transition duration-300"
+                    />
+                  ) : (
+                    <div className="text-center p-4 space-y-1.5">
+                      <Award className="w-8 h-8 text-emerald-400/70 mx-auto" />
+                      <p className="text-[11px] font-mono text-slate-400">
+                        {cert.issuer}
+                      </p>
                     </div>
-                  </div>
-
-                  {/* Info Sertifikat */}
-                  <div className="p-4 space-y-1">
-                    <div className="flex items-center justify-between text-[11px] font-mono text-cyan-400">
-                      <span>{cert.issuer}</span>
-                      <span>{cert.year}</span>
-                    </div>
-                    <h4 className="text-sm font-bold text-white group-hover:text-emerald-400 transition">
-                      {cert.title}
-                    </h4>
-                    <p className="text-xs text-slate-400 line-clamp-1">
-                      {cert.credentialInfo}
-                    </p>
+                  )}
+                  <div className="absolute inset-0 bg-slate-950/60 opacity-0 group-hover:opacity-100 transition flex items-center justify-center">
+                    <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-emerald-500 text-slate-950 font-semibold text-xs">
+                      <Eye className="w-3.5 h-3.5" />
+                      Lihat Sertifikat
+                    </span>
                   </div>
                 </div>
-              ))}
-            </div>
+
+                {/* Info Sertifikat */}
+                <div className="p-4 space-y-1">
+                  <div className="flex items-center justify-between text-[11px] font-mono text-cyan-400">
+                    <span className="truncate pr-2">{cert.issuer}</span>
+                    <span className="shrink-0">{cert.year}</span>
+                  </div>
+                  <h4 className="text-sm font-bold text-white group-hover:text-emerald-400 transition line-clamp-1">
+                    {cert.title}
+                  </h4>
+                  <p className="text-xs text-slate-400 line-clamp-1">
+                    {cert.credentialInfo}
+                  </p>
+                </div>
+              </div>
+            ))}
           </div>
+
+          {/* Tombol Tampilkan Semua jika sertifikat lebih dari 3 */}
+          {CERTIFICATES.length > 3 && (
+            <div className="pt-2 flex justify-center">
+              <button
+                type="button"
+                onClick={() => setShowAllCerts((prev) => !prev)}
+                className="px-4 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-emerald-400 border border-slate-700 hover:border-emerald-500/40 text-xs font-mono transition"
+              >
+                {showAllCerts
+                  ? "Sembunyikan Sebagian ↑"
+                  : `Lihat Semua Sertifikat (${CERTIFICATES.length}) ↓`}
+              </button>
+            </div>
+          )}
         </div>
 
         {/* BARIS 3: 3 Pilar Keahlian Teknis */}
@@ -360,53 +442,54 @@ export default function About() {
         </div>
       </div>
 
-      {/* Modal Pratinjau Gambar Sertifikat */}
+      {/* Modal Pratinjau Sertifikat */}
       {selectedCert && (
         <div
-          className="fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4"
           onClick={() => setSelectedCert(null)}
+          className="fixed inset-0 z-50 bg-slate-950/85 backdrop-blur-sm flex items-center justify-center p-4"
         >
           <div
-            className="bg-[#0f1624] border border-slate-700 rounded-2xl max-w-3xl w-full p-5 sm:p-6 space-y-4 shadow-2xl"
             onClick={(e) => e.stopPropagation()}
+            className="relative max-w-3xl w-full rounded-2xl bg-[#0f1624] border border-slate-700 overflow-hidden shadow-2xl"
           >
-            <div className="flex items-center justify-between border-b border-slate-800 pb-3">
-              <div>
-                <h3 className="text-lg font-bold text-white">
+            {/* Header Modal dengan Credential Info Lengkap */}
+            <div className="flex items-start justify-between gap-4 px-5 py-4 border-b border-slate-800">
+              <div className="space-y-1">
+                <h4 className="font-bold text-white text-base sm:text-lg leading-snug">
                   {selectedCert.title}
-                </h3>
+                </h4>
                 <p className="text-xs font-mono text-emerald-400">
                   {selectedCert.issuer} · {selectedCert.year}
                 </p>
+                {selectedCert.credentialInfo && (
+                  <p className="text-xs text-slate-300 pt-0.5 leading-relaxed">
+                    {selectedCert.credentialInfo}
+                  </p>
+                )}
               </div>
               <button
                 type="button"
                 onClick={() => setSelectedCert(null)}
-                className="p-2 rounded-lg bg-slate-900 hover:bg-slate-800 text-slate-400 hover:text-white border border-slate-800"
-                aria-label="Tutup"
+                aria-label="Tutup pratinjau"
+                className="p-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 shrink-0 transition"
               >
                 <X className="w-4 h-4" />
               </button>
             </div>
 
-            <div className="rounded-xl bg-slate-950 border border-slate-800 overflow-hidden flex items-center justify-center min-h-[260px]">
+            {/* Isi Gambar Sertifikat */}
+            <div className="p-4 sm:p-6 bg-slate-950 flex items-center justify-center">
               {selectedCert.image ? (
                 <img
                   src={selectedCert.image}
                   alt={selectedCert.title}
-                  className="w-full max-h-[70vh] object-contain"
+                  className="w-full max-h-[65vh] object-contain rounded-lg"
                 />
               ) : (
-                <div className="p-10 text-center space-y-2">
+                <div className="py-12 px-6 text-center space-y-3">
                   <Award className="w-12 h-12 text-emerald-400 mx-auto" />
-                  <p className="text-sm font-semibold text-white">
-                    {selectedCert.title} — {selectedCert.issuer}
-                  </p>
-                  <p className="text-xs text-slate-400 max-w-md mx-auto">
-                    Simpan file gambar sertifikat di folder{" "}
-                    <code className="text-cyan-400">src/assets/</code> lalu hubungkan di variabel{" "}
-                    <code className="text-cyan-400">CERTIFICATES</code> pada{" "}
-                    <code className="text-cyan-400">About.jsx</code> untuk menampilkan pratinjau gambar di sini.
+                  <p className="text-sm text-slate-300">
+                    File gambar sertifikat belum dilampirkan.
                   </p>
                 </div>
               )}

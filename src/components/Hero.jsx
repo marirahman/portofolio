@@ -31,7 +31,7 @@ const TERMINAL_RESPONSES = {
     "Nama       : M. Ari Rahman",
     "Pendidikan : S1 Teknik Informatika - Univ. Suryakancana (IPK 3.37)",
     "Latar SMK  : Teknik Komputer dan Jaringan (TKJ)",
-    "Status     : Ready for MagangHub & Entry-Level IT Roles",
+    "Status     : Terbuka untuk berbagai peluang karier & kolaborasi",
   ],
   skills: [
     "[Networking] LAN/Wi-Fi, Router, Switch, IPv4/IPv6, DNS, CCTV",
@@ -154,7 +154,7 @@ export default function Hero() {
               <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75" />
               <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-500" />
             </span>
-            Open for MagangHub & IT Infrastructure / Dev Roles
+            Open to Work · Adaptable Across Technical & Operational Roles
           </div>
 
           <div className="space-y-3">
@@ -177,7 +177,7 @@ export default function Hero() {
 
           <p className="text-slate-400 text-base sm:text-lg leading-relaxed max-w-2xl">
             Lulusan <strong className="text-slate-200">S1 Teknik Informatika</strong> dengan latar belakang{" "}
-            <strong className="text-slate-200">SMK TKJ</strong>. Terbiasa menangani troubleshooting jaringan, administrasi server & cloud VPS, otomasi bot berbasis Node.js, hingga pengembangan aplikasi web modern.
+            <strong className="text-slate-200">SMK TKJ</strong>. Terbiasa bekerja secara sistematis dalam pemecahan masalah teknis, pengelolaan data & administrasi sistem, jaringan komputer, hingga pengembangan web. Siap beradaptasi dan berkontribusi di berbagai posisi.
           </p>
 
           <div className="flex flex-wrap items-center gap-4 text-xs sm:text-sm text-slate-400 font-mono">
@@ -192,20 +192,14 @@ export default function Hero() {
             </span>
           </div>
 
-          <div className="flex flex-wrap items-center gap-4 pt-2">
+          {/* Tombol Aksi */}
+          <div className="flex flex-wrap items-center gap-3.5 pt-2">
             <a
               href="#projects"
-              className="inline-flex items-center gap-2 px-6 py-3 rounded-lg bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-semibold text-sm transition-all shadow-lg shadow-emerald-500/20"
+              className="inline-flex items-center gap-2 px-5 py-3 rounded-lg bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-semibold text-sm transition-all shadow-lg shadow-emerald-500/20"
             >
               Lihat Proyek
               <ArrowUpRight className="w-4 h-4" />
-            </a>
-            <a
-              href="#contact"
-              className="inline-flex items-center gap-2 px-6 py-3 rounded-lg bg-slate-900 hover:bg-slate-800 text-slate-200 border border-slate-700 font-medium text-sm transition-all"
-            >
-              <FileText className="w-4 h-4 text-cyan-400" />
-              Hubungi & Unduh CV
             </a>
           </div>
         </div>

@@ -20,7 +20,7 @@ export default function Contact() {
   const handleSubmit = (e) => {
     e.preventDefault();
     const subject = encodeURIComponent(
-      `Peluang Magang / Kerja - ${formData.company || formData.name}`
+      `Peluang Karier / Kolaborasi - ${formData.company || formData.name}`
     );
     const body = encodeURIComponent(
       `Halo M. Ari Rahman,\n\nPerkenalkan saya ${formData.name}${
@@ -44,11 +44,14 @@ export default function Contact() {
           <h2 className="text-3xl sm:text-4xl font-bold text-white">
             Mari Terhubung & Berkolaborasi
           </h2>
-          <p className="text-slate-400 max-w-2xl text-sm sm:text-base">
-            Terbuka untuk kesempatan program{" "}
-            <strong className="text-slate-200">MagangHub</strong> maupun posisi{" "}
+         <p className="text-slate-400 max-w-2xl text-sm sm:text-base">
+            Terbuka untuk berbagai peluang karier penuh waktu, kontrak, maupun kolaborasi proyek baik di bidang{" "}
             <strong className="text-slate-200">
-              IT Support, Network Administrator, & Junior Developer
+              IT & Teknologi Informasi
+            </strong>{" "}
+            maupun{" "}
+            <strong className="text-slate-200">
+              Administrasi, Operasional, dan bidang umum lainnya
             </strong>
             . Silakan hubungi saya melalui saluran di bawah ini.
           </p>
@@ -109,7 +112,7 @@ export default function Contact() {
                 Karangtengah, Kab. Cianjur, Jawa Barat
               </p>
               <p className="text-xs text-slate-400 leading-relaxed">
-                Siap ditempatkan secara on-site (area Cianjur, Jabodetabek, & Bandung) maupun hybrid/remote.
+                Siap ditempatkan di berbagai wilayah (on-site) maupun bekerja secara hybrid/remote.
               </p>
             </div>
           </div>
@@ -164,7 +167,7 @@ export default function Contact() {
                 onChange={(e) =>
                   setFormData({ ...formData, message: e.target.value })
                 }
-                placeholder="Tuliskan pesan, tawaran magang, atau jadwal wawancara..."
+                placeholder="Tuliskan pesan, tawaran posisi pekerjaan, atau detail kolaborasi Anda di sini..."
                 className="w-full px-4 py-2.5 rounded-xl bg-slate-950 border border-slate-800 text-sm text-white placeholder-slate-600 focus:outline-none focus:border-emerald-500 transition resize-none"
               />
             </div>
